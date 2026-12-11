@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Système expert pédagogique d'aide au diagnostic</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="entete">
+  <div class="conteneur">
+    <h1>Système expert d'aide au diagnostic</h1>
+    <p class="sous-titre">Projet pédagogique — SWI-Prolog · HTTP · JSON</p>
+  </div>
+</header>
+
+<div class="bandeau-avertissement" role="note">
+  <div class="conteneur">
+    <strong>Outil pédagogique uniquement.</strong>
+    Il ne pose aucun diagnostic et ne remplace pas un médecin.
+    En cas de signes graves (difficulté à respirer, confusion, convulsions, raideur de nuque, saignements…),
+    contactez immédiatement les services d'urgence.
+  </div>
+</div>
+
+<main class="conteneur grille">
+
+  <!-- ============ FORMULAIRE DE SÉLECTION / SAISIE DES FAITS ============ -->
+  <section class="carte" aria-labelledby="titre-faits">
+    <h2 id="titre-faits">1. Sélection des faits observés</h2>
+    <p class="aide">Cochez les signes présents. Les identifiants envoyés au serveur suivent la convention
+      commune (minuscules, sans accents, séparateur <code>_</code>).</p>
+
+    <form id="formulaire-faits" novalidate>
+
+      <fieldset>
+        <legend>Signes généraux</legend>
+        <div class="liste-faits">
+          <label><input type="checkbox" name="fait" value="fievre"> Fièvre</label>
+          <label><input type="checkbox" name="fait" value="fievre_elevee"> Fièvre élevée (≥ 39 °C)</label>
+          <label><input type="checkbox" name="fait" value="frissons"> Frissons</label>
+          <label><input type="checkbox" name="fait" value="sueurs"> Sueurs</label>
+          <label><input type="checkbox" name="fait" value="sueurs_nocturnes"> Sueurs nocturnes</label>
+          <label><input type="checkbox" name="fait" value="cephalee"> Maux de tête</label>
+          <label><input type="checkbox" name="fait" value="courbatures"> Courbatures</label>
+          <label><input type="checkbox" name="fait" value="fatigue"> Fatigue</label>
+          <label><input type="checkbox" name="fait" value="perte_appetit"> Perte d'appétit</label>
+          <label><input type="checkbox" name="fait" value="perte_poids"> Perte de poids</label>
+          <label><input type="checkbox" name="fait" value="douleur_articulaire"> Douleurs articulaires</label>
+          <label><input type="checkbox" name="fait" value="eruption_cutanee"> Éruption cutanée</label>
+          <label><input type="checkbox" name="fait" value="douleur_retro_orbitaire"> Douleur derrière les yeux</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Signes respiratoires</legend>
+        <div class="liste-faits">
+          <label><input type="checkbox" name="fait" value="toux"> Toux</label>
+          <label><input type="checkbox" name="fait" value="toux_seche"> Toux sèche</label>
+          <label><input type="checkbox" name="fait" value="toux_productive"> Toux grasse (avec crachats)</label>
+          <label><input type="checkbox" name="fait" value="toux_persistante"> Toux depuis plus de 2 semaines</label>
+          <label><input type="checkbox" name="fait" value="mal_de_gorge"> Mal de gorge</label>
+          <label><input type="checkbox" name="fait" value="nez_qui_coule"> Nez qui coule</label>
+          <label><input type="checkbox" name="fait" value="eternuements"> Éternuements</label>
+          <label><input type="checkbox" name="fait" value="perte_odorat_gout"> Perte de l'odorat ou du goût</label>
+          <label><input type="checkbox" name="fait" value="ganglions_cou"> Ganglions gonflés au cou</label>
+          <label><input type="checkbox" name="fait" value="sifflement_respiratoire"> Sifflement respiratoire</label>
+          <label><input type="checkbox" name="fait" value="oppression_thoracique"> Oppression thoracique</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Signes digestifs</legend>
+        <div class="liste-faits">
+          <label><input type="checkbox" name="fait" value="douleur_abdominale"> Douleur abdominale</label>
+          <label><input type="checkbox" name="fait" value="douleur_fosse_iliaque_droite"> Douleur en bas à droite du ventre</label>
+          <label><input type="checkbox" name="fait" value="douleur_epigastrique"> Douleur au creux de l'estomac</label>
+          <label><input type="checkbox" name="fait" value="nausees"> Nausées</label>
+          <label><input type="checkbox" name="fait" value="vomissements"> Vomissements</label>
+          <label><input type="checkbox" name="fait" value="diarrhee"> Diarrhée</label>
+          <label><input type="checkbox" name="fait" value="diarrhee_aqueuse_abondante"> Diarrhée aqueuse abondante</label>
+          <label><input type="checkbox" name="fait" value="constipation"> Constipation</label>
+          <label><input type="checkbox" name="fait" value="urines_foncees"> Urines foncées</label>
+          <label><input type="checkbox" name="fait" value="brulures_retrosternales"> Brûlures derrière le sternum</label>
+          <label><input type="checkbox" name="fait" value="regurgitations_acides"> Régurgitations acides</label>
+          <label><input type="checkbox" name="fait" value="ballonnements"> Ballonnements</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="alerte-fieldset">
+        <legend>Signes d'alerte</legend>
+        <div class="liste-faits">
+          <label><input type="checkbox" name="fait" value="difficulte_respiratoire"> Difficulté respiratoire</label>
+          <label><input type="checkbox" name="fait" value="douleur_thoracique"> Douleur thoracique</label>
+          <label><input type="checkbox" name="fait" value="crachats_sanglants"> Crachats sanglants</label>
+          <label><input type="checkbox" name="fait" value="raideur_nuque"> Raideur de la nuque</label>
+          <label><input type="checkbox" name="fait" value="confusion"> Confusion</label>
+          <label><input type="checkbox" name="fait" value="convulsions"> Convulsions</label>
+          <label><input type="checkbox" name="fait" value="saignements"> Saignements (gencives, nez…)</label>
+          <label><input type="checkbox" name="fait" value="deshydratation"> Signes de déshydratation</label>
+          <label><input type="checkbox" name="fait" value="diarrhee_sanglante"> Diarrhée avec du sang</label>
+          <label><input type="checkbox" name="fait" value="ictere"> Jaunisse (ictère)</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Contexte</legend>
+        <div class="liste-faits">
+          <label><input type="checkbox" name="fait" value="sejour_zone_endemique"> Séjour en zone d'endémie (paludisme, dengue…)</label>
+          <label><input type="checkbox" name="fait" value="consommation_eau_non_sure"> Eau ou aliments potentiellement contaminés</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Saisie libre d'un fait</legend>
+        <div class="saisie-libre">
+          <input type="text" id="saisie-fait" placeholder="ex. difficulte_respiratoire"
+                 autocomplete="off" aria-describedby="aide-saisie">
+          <button type="button" id="bouton-ajouter" class="bouton secondaire">Ajouter</button>
+        </div>
+        <p id="aide-saisie" class="aide petite">Minuscules, sans accents ni espaces, mots séparés par <code>_</code>.</p>
+        <ul id="faits-libres" class="pastilles" aria-live="polite"></ul>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" id="bouton-analyser" class="bouton principal">Lancer l'analyse</button>
+        <button type="button" id="bouton-reinitialiser" class="bouton secondaire">Réinitialiser</button>
+      </div>
+      <p id="message-formulaire" class="message" role="status"></p>
+    </form>
+  </section>
+
+  <!-- ============ ZONE DES RÉSULTATS ============ -->
+  <section class="carte" aria-labelledby="titre-resultats">
+    <h2 id="titre-resultats">2. Résultats de l'analyse pédagogique</h2>
+    <p id="etat-serveur" class="aide petite">Vérification de la connexion au serveur…</p>
+
+    <div id="zone-vide" class="vide">
+      Sélectionnez des faits puis lancez l'analyse pour afficher les hypothèses.
+    </div>
+
+    <div id="zone-resultats" hidden>
+      <div id="resultat-avertissement" class="avertissement-resultat"></div>
+
+      <div id="bloc-gravite" class="gravite">
+        <span class="etiquette">Niveau de gravité</span>
+        <span id="niveau-gravite" class="badge"></span>
+        <p id="alerte"></p>
+      </div>
+
+      <h3>Faits reçus par le serveur</h3>
+      <ul id="faits-recus" class="pastilles"></ul>
+
+      <h3>Hypothèses</h3>
+      <p class="aide petite">Le score indique la spécificité de la règle déclenchée (0 à 1).
+        <strong>Ce n'est pas une probabilité clinique.</strong></p>
+      <div id="hypotheses"></div>
+
+      <h3>Explications du raisonnement</h3>
+      <ol id="explications" class="explications"></ol>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    Projet de système expert médical — usage strictement pédagogique.
+    Les règles s'appuient sur des sources publiques (OMS, NHS, CDC, NIDDK) volontairement simplifiées.
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
